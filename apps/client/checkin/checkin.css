@@ -1,0 +1,367 @@
+/* Kiosk presentation stays scoped so it does not affect the shared shell. */
+main:has(> .checkin){max-width:none;margin:0;padding:0}
+.checkin{width:100%;min-height:calc(100svh - 77px);display:flex;flex-direction:column;background:var(--c-canvas);color:var(--c-text);font-family:var(--font);-webkit-font-smoothing:antialiased}
+.checkin [hidden]{display:none!important}
+.checkin-top{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:16px 40px;min-height:76px}
+.checkin-brand{display:flex;align-items:center;gap:10px;font-size:1.25rem;font-weight:700;flex:1}
+.checkin-progress{display:flex;gap:6px;flex-shrink:0}
+.checkin-progress span{width:40px;height:6px;border-radius:3px;background:var(--c-border)}
+.checkin-progress .is-complete{background:var(--c-leaf)}
+.checkin-card{flex:1;width:100%;max-width:980px;margin:0 auto;display:grid;grid-template-columns:110px minmax(0,1fr);align-content:center;align-items:center;gap:18px 12px;padding:8px 40px 24px}
+.checkin h1{font-size:2.25rem;line-height:1.1;font-weight:700;letter-spacing:-.8px;margin:0;outline:none;color:var(--c-text)}
+.checkin h2{font-size:1.5rem;line-height:1.2;letter-spacing:-.3px;margin:0}
+.checkin p{margin:0;color:var(--c-text-2);line-height:1.4}
+.checkin-intro-group{display:contents}
+.checkin-intro p{font-size:1.375rem;margin-top:12px}
+.checkin-companion{position:relative;display:flex;align-items:center;justify-content:center;min-width:0}
+.checkin-companion svg{position:relative;max-width:100%;height:auto}
+.checkin-agent,.checkin-form,.checkin-navigation,.checkin-error,.checkin-help{grid-column:1/-1;min-width:0}
+.checkin-agent:not(:has(section)){display:none}
+.checkin-form{display:flex;flex-direction:column;gap:18px}
+.checkin button{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:60px;margin:0;padding:12px 26px;border:1.5px solid var(--c-border);border-radius:16px;background:var(--c-surface);color:var(--c-text);font:600 1.1875rem/1.25 var(--font);transition:background-color .16s,color .16s,box-shadow .16s;overflow-wrap:anywhere}
+.checkin button:hover:not(:disabled){background:var(--c-canvas)}
+.checkin button:active:not(:disabled){box-shadow:inset 0 0 0 2px var(--c-leaf)}
+.checkin button:disabled{opacity:.5;cursor:default}
+.checkin :is(button,input,textarea,select):focus-visible{outline:3px solid var(--c-leaf);outline-offset:3px}
+.checkin button.checkin-primary{background:var(--c-leaf);color:var(--c-surface);border-color:var(--c-leaf);width:100%;min-height:68px;font-size:1.375rem;border-radius:var(--r-panel);box-shadow:var(--shadow-card)}
+.checkin button.checkin-primary:hover:not(:disabled){background:var(--c-leaf-hover)}
+.checkin input,.checkin textarea{display:block;width:100%;max-width:100%;min-height:60px;margin:10px 0 0;padding:14px 18px;border:1.5px solid var(--c-border);border-radius:var(--r-row);background:var(--c-surface);color:var(--c-text);font:400 1.375rem/1.35 var(--font)}
+.checkin textarea{resize:vertical;min-height:76px}
+.checkin input:focus,.checkin textarea:focus{border-color:var(--c-leaf)}
+.checkin label,.checkin-question-title{font-size:1.5rem;line-height:1.3;font-weight:700;letter-spacing:-.3px}
+.checkin-navigation{display:flex;flex-shrink:0;align-items:center;justify-content:space-between;gap:.5rem}
+.checkin-navigation button{min-height:44px;font-size:1rem;padding:8px 18px;background:transparent;border-color:transparent;color:var(--c-text-2)}
+.checkin-footer{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:center;padding:18px 40px 28px;font-size:0.9375rem;color:var(--c-text-2);text-align:center;line-height:1.4}
+.checkin-error,.checkin-help{padding:16px 20px;border-radius:var(--r-row);font-size:1.125rem}
+.checkin p.checkin-error{color:var(--c-red-text);background:var(--c-red-tint);border:1px solid var(--c-red)}
+.checkin p.checkin-help{background:var(--c-surface);box-shadow:var(--shadow-card)}
+.checkin-sr-only,.checkin fieldset legend{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* Welcome and completion share the broad two-column artboard composition. */
+.checkin:is([data-step=welcome],[data-step=done]) .checkin-card{max-width:1280px;grid-template-columns:minmax(320px,520px) minmax(0,560px);gap:26px 72px;padding-top:24px}
+.checkin:is([data-step=welcome],[data-step=done]) .checkin-companion{grid-column:1;grid-row:1/5;align-self:center}
+.checkin:is([data-step=welcome],[data-step=done]) .checkin-companion::before{content:"";position:absolute;width:460px;max-width:95%;aspect-ratio:1;border-radius:50%;background:var(--c-leaf-tint)}
+.checkin:is([data-step=welcome],[data-step=done]) .checkin-intro{grid-column:2;align-self:end}
+.checkin[data-step=welcome] h1{font-size:4rem;letter-spacing:-1.4px;line-height:1.05}
+.checkin[data-step=welcome] .checkin-welcome-copy{font-size:1.875rem;line-height:1.25;letter-spacing:-.3px;margin-top:14px;color:var(--c-text-2)}
+.checkin[data-step=welcome] .checkin-agent{grid-column:2}
+.checkin[data-step=welcome] .checkin-form,.checkin[data-step=done] .checkin-form{display:none}
+.checkin-welcome-actions{grid-column:2;display:flex;flex-direction:column;gap:28px;align-self:start}
+.checkin-how{list-style:none;counter-reset:how;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:1.0625rem;line-height:1.35;color:var(--c-text-2)}
+.checkin-how li{counter-increment:how;display:flex;align-items:center;gap:10px}
+.checkin-how li::before{content:counter(how);display:inline-flex;align-items:center;justify-content:center;flex:0 0 28px;height:28px;border-radius:50%;background:var(--c-surface);color:var(--c-text);font-size:0.875rem;font-weight:700}
+.checkin-name-panel,.checkin-followup-panel{padding:24px;background:var(--c-surface);border-radius:var(--r-kiosk);box-shadow:var(--shadow-card);display:flex;flex-direction:column;gap:20px}
+.checkin-name-panel input{margin:0}
+/* Questions preserve the original choices, including all ten complaint chips. */
+.checkin[data-step=questions] .checkin-intro h1{font-size:1.625rem}
+.checkin[data-step=questions] .checkin-card{gap:14px 12px;padding-top:0;padding-bottom:20px;grid-template-columns:80px minmax(0,1fr)}
+.checkin[data-step=questions] .checkin-companion svg{width:80px}
+.checkin[data-step=questions] .checkin-form{gap:14px}
+.checkin[data-step=questions] .checkin-intro p{font-size:1.375rem;margin-top:4px}
+.checkin-question-panel{padding:14px 24px;min-width:0;border:0;border-radius:var(--r-kiosk);background:var(--c-surface);box-shadow:var(--shadow-card);margin:0}
+.checkin-question-panel textarea{height:60px;min-height:60px}
+.checkin-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.checkin button.checkin-choice{min-height:48px;padding:10px 18px;border-radius:var(--r-pill);font-size:1.125rem;font-weight:400}
+.checkin button.checkin-choice[aria-pressed=true]{background:var(--c-leaf);border-color:var(--c-leaf);color:var(--c-surface);font-weight:600}
+.checkin-onsets,.checkin-trends{display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.checkin-trends{grid-template-columns:repeat(3,minmax(0,1fr))}
+.checkin :is(.checkin-onsets,.checkin-trends) .checkin-choice{min-height:64px;border-radius:16px;font-size:1.1875rem;padding:10px 12px}
+.checkin-form-submit{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.checkin-form-submit p{font-size:1rem}
+.checkin-form-submit button.checkin-primary{width:auto;min-width:200px;padding-inline:44px}
+.checkin-review{padding:16px 20px;border-radius:var(--r-row);background:var(--c-canvas);display:flex;flex-direction:column;gap:8px;font-size:1.1875rem}
+.checkin-review .checkin-secondary{align-self:start;min-height:44px;font-size:1rem}
+.checkin button.checkin-skip{background:transparent;border-color:transparent;color:var(--c-text-2);font-weight:400}
+/* The preview stays mounted throughout the flow so the controller keeps its video ref. */
+.checkin[data-step=face] .checkin-card{max-width:1440px;grid-template-columns:minmax(0,820px) minmax(300px,440px);gap:22px 32px;align-content:center}
+.checkin[data-step=face] .checkin-intro-group{grid-column:2;grid-row:1;display:flex;align-items:center;gap:4px;min-width:0}
+.checkin[data-step=face] .checkin-companion{justify-content:flex-start;flex:0 0 170px}
+.checkin[data-step=face] .checkin-intro{flex:1;min-width:0;padding:14px 18px;background:var(--c-surface);border-radius:20px 20px 20px 6px;box-shadow:var(--shadow-card)}
+.checkin[data-step=face] .checkin-intro h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.checkin[data-step=face] .checkin-intro p{font-size:1.375rem;margin:0}
+.checkin[data-step=face] .checkin-form,.checkin-face-layout:not([hidden]){display:contents}
+.checkin-preview{grid-column:1;grid-row:1/3;position:relative;overflow:hidden;aspect-ratio:4/3;border-radius:28px;background:var(--c-text);box-shadow:var(--shadow-bubble);min-width:0;width:100%;align-self:center}
+.checkin-preview video{width:100%;height:100%;max-width:none;aspect-ratio:4/3;object-fit:cover;border-radius:0;background:var(--c-text)}
+.checkin-face-guide{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.checkin-face-dim{fill:var(--c-text);opacity:.55}
+.checkin-oval{fill:none;stroke:var(--c-surface);stroke-width:4;stroke-dasharray:10 10;opacity:.65}
+.checkin-face-progress{fill:none;stroke:var(--c-leaf);stroke-width:8;stroke-linecap:round;transition:stroke-dasharray .2s ease}
+.checkin-face-status{position:absolute;top:24px;left:24px;right:24px;display:flex;justify-content:center}
+.checkin-status-chip{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:10px 20px;border-radius:var(--r-pill);background:var(--c-surface);color:var(--c-text);font-size:1.25rem;font-weight:600;line-height:1.3;text-align:center;box-shadow:var(--shadow-bubble)}
+.checkin-status-chip::before{content:"";flex:0 0 10px;height:10px;border-radius:50%;background:var(--c-leaf)}
+.checkin-status-chip[data-saved=true]{background:var(--c-leaf-tint);color:var(--c-leaf-hover)}
+.checkin-replay{position:absolute;bottom:68px;left:20px;max-width:calc(100% - 40px);padding:6px 10px;border-radius:8px;background:var(--c-text);color:var(--c-surface);font-size:0.8125rem;font-weight:700;overflow-wrap:anywhere}
+.checkin-photo-note{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);max-width:calc(100% - 32px);width:max-content;padding:8px 14px;border-radius:var(--r-control);background:color-mix(in srgb,var(--c-text) 75%,transparent);color:var(--c-surface);font-size:0.9375rem;text-align:center}
+.checkin-face-aside{grid-column:2;grid-row:2;display:flex;flex-direction:column;gap:14px;min-width:0}
+.checkin-face-instruction,.checkin-camera-message{font-size:1rem}
+.checkin-camera-message:empty{display:none}
+.checkin-scan-hints p{font-size:0.9375rem;margin-bottom:10px}
+.checkin-scan-hints>div{display:flex;flex-wrap:wrap;gap:8px}
+.checkin-scan-hints span{display:inline-flex;align-items:center;min-height:36px;padding:6px 14px;border-radius:var(--r-pill);background:var(--c-surface);box-shadow:inset 0 0 0 1px var(--c-hairline);font-size:1rem}
+.checkin-scan-hints .is-saved{background:var(--c-leaf-tint);color:var(--c-leaf-hover)}
+.checkin-scan-actions{display:flex;flex-direction:column;gap:12px}
+.checkin[data-step=face] .checkin-agent{grid-row:3}
+/* Completion: the ticket is the actual queue number returned by the server. */
+.checkin[data-step=done] .checkin-card{gap:26px 64px;grid-template-columns:minmax(300px,460px) minmax(0,600px)}
+.checkin[data-step=done] .checkin-companion{grid-row:1/3}
+.checkin[data-step=done] .checkin-intro{grid-row:1}
+.checkin[data-step=done] .checkin-done-content{grid-row:2;align-self:start}
+.checkin[data-step=done] .checkin-ticket-row{align-items:flex-start}
+.checkin[data-step=done] .checkin-companion::before{width:420px}
+.checkin[data-step=done] h1{font-size:3.75rem;line-height:1.05;letter-spacing:-1.2px;margin-top:6px}
+.checkin[data-step=done] .checkin-done-greeting{font-size:1.625rem;margin:0}
+.checkin-done-content{grid-column:2;display:flex;flex-direction:column;gap:26px}
+.checkin-ticket-row{display:flex;align-items:center;gap:24px}
+.checkin-queue{flex:0 0 168px;min-width:168px;height:168px;border-radius:44px;background:var(--c-surface);box-shadow:var(--shadow-bubble),inset 0 0 0 3px var(--c-leaf);display:flex;align-items:center;justify-content:center;font-size:7rem;font-weight:700;letter-spacing:-3px;font-variant-numeric:tabular-nums}
+.checkin-ticket-row p{font-size:1.5rem;line-height:1.35}
+.checkin p.checkin-done-note{display:flex;align-items:center;gap:14px;padding:16px 20px;border-radius:var(--r-panel);background:var(--c-surface);color:var(--c-text);font-size:1.25rem;line-height:1.35}
+.checkin-done-note svg{flex-shrink:0}
+.checkin-done-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.checkin-countdown{font-size:1rem;color:var(--c-text-2);font-variant-numeric:tabular-nums}
+/* Voice panels are laid out by the agent; no session logic lives in this stylesheet. */
+.checkin-voice-launch{display:flex;flex-direction:column;gap:14px}
+.checkin-voice-launch .checkin-voice-status{font-size:1.0625rem;text-align:center}
+.checkin[data-step=welcome] .checkin-voice-launch .checkin-voice-status{display:none}
+.checkin-voice-launch .checkin-voice-actions{display:flex;flex-direction:column;gap:14px}
+.checkin[data-step=welcome] .checkin-voice-launch .checkin-voice-start{min-height:80px;font-size:1.625rem;border-radius:20px}
+.checkin[data-step=welcome] .checkin-voice-launch .checkin-voice-tap{min-height:72px;font-size:1.375rem;border-radius:20px}
+.checkin-voice-active{width:100%;max-width:54rem;margin-inline:auto}
+.checkin-conversation{display:flex;flex-direction:column;gap:20px;min-width:0}
+.checkin-voice-scene{display:flex;flex-direction:column;align-items:center;gap:1.5rem;min-width:0}
+.checkin-speech{position:relative;width:100%;max-width:46rem;padding:1.5rem 2rem;border:0;border-radius:1.75rem;background:var(--c-surface);text-align:center;overflow-wrap:anywhere}
+.checkin-speech::after{content:'';position:absolute;top:calc(100% - 1px);left:calc(50% - 1rem);width:2rem;height:1.5rem;background:var(--c-surface);clip-path:polygon(0 0,100% 0,0 100%)}
+.checkin-speech>strong{display:block;margin-bottom:.5rem;color:var(--c-leaf-hover);font-size:.875rem;font-weight:600}
+.checkin .checkin-speech p{color:var(--c-text);font-size:clamp(1.375rem,2.3vw,2rem);line-height:1.35;letter-spacing:-.015em}
+.checkin .checkin-latest-reply{max-width:42rem;color:var(--c-text-2);font-size:1.125rem;text-align:center;overflow-wrap:anywhere;order:2}
+.checkin-voice-character{display:flex;flex-direction:column;align-items:center;gap:.25rem}
+.checkin-voice-character>svg{width:260px;max-width:100%;height:auto}
+.checkin-voice-status{display:flex;align-items:center;gap:8px;min-width:0;line-height:1.35}
+.checkin-voice-active .checkin-voice-status{margin:0;padding:8px 14px;border-radius:var(--r-pill);background:var(--c-leaf-tint);color:var(--c-leaf-hover);font-size:1rem;font-weight:600}
+.checkin-levels{display:inline-flex;align-items:center;gap:3px;flex-shrink:0;height:18px}
+.checkin-levels span{width:3px;height:18px;border-radius:2px;background:var(--c-leaf);transform-origin:center;transition:transform .08s linear}
+.checkin-voice-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.checkin-bottom-options{width:100%;max-width:54rem;margin:1rem auto 0;padding:0 2rem 1.5rem;display:flex;flex-direction:column;gap:1.5rem}
+.checkin-bottom-options:empty{display:none}
+.checkin-view-options{width:100%;color:var(--c-text-2);font-size:.9375rem}
+.checkin-view-options>summary{min-height:44px;width:fit-content;max-width:100%;margin-inline:auto;padding:.75rem;cursor:pointer}
+.checkin-view-toggles{display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem;max-width:28rem;margin:.5rem auto 0}
+.checkin .checkin-view-toggles label{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-width:0;min-height:44px;cursor:pointer;font-size:1rem}
+.checkin-view-toggles label>span{min-width:0;overflow-wrap:anywhere}
+.checkin .checkin-view-toggles input{appearance:none;display:block;flex:none;width:2.75rem;height:1.625rem;min-height:0;margin:0;padding:2px;border:1px solid var(--c-border);border-radius:var(--r-pill);background:var(--c-border);cursor:pointer}
+.checkin-view-toggles input::before{content:'';display:block;width:1.25rem;height:1.25rem;border-radius:50%;background:var(--c-surface);transform:translateX(0);transition:transform .12s ease-out}
+.checkin .checkin-view-toggles input:checked{background:var(--c-leaf);border-color:var(--c-leaf)}
+.checkin-view-toggles input:checked::before{transform:translateX(1.125rem)}
+.checkin-history{display:flex;flex-direction:column;gap:1rem;overflow-wrap:anywhere}
+.checkin-history p{font-size:1rem}
+.checkin-understood{padding:24px;display:flex;flex-direction:column;gap:14px;min-width:0;background:var(--c-surface);border-radius:var(--r-kiosk);box-shadow:var(--shadow-card)}
+.checkin-understood>p{font-size:1rem}
+.checkin-understood-field{padding:12px 14px;border-radius:var(--r-row);background:var(--c-canvas);min-width:0}
+.checkin-understood-field>span{display:block;font-size:0.875rem;color:var(--c-text-2);margin-bottom:4px}
+.checkin-understood-field>strong{font-size:1.3125rem;line-height:1.35;font-weight:600;overflow-wrap:anywhere}
+.checkin-understood-field[data-filled=true]{background:var(--c-surface);box-shadow:inset 0 0 0 2px var(--c-leaf);animation:checkin-filled .28s ease-out}
+.checkin-understood-field[data-filled=true]>span{color:var(--c-leaf-hover)}
+.checkin-understood-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.checkin-understood-chips span{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1.5px solid var(--c-border);border-radius:var(--r-pill);font-size:1rem}
+.checkin-understood-chips .is-selected{background:var(--c-leaf);border-color:var(--c-leaf);color:var(--c-surface)}
+.checkin-understood-next{padding:12px 14px;border:1.5px dashed var(--c-border);border-radius:var(--r-row);font-size:1rem;color:var(--c-text-2)}
+.checkin .checkin-card:has(.checkin-voice-active){max-width:1440px}
+.checkin[data-step=welcome] .checkin-card:has(.checkin-voice-active){max-width:1440px;grid-template-columns:minmax(0,1fr);padding-top:8px}
+.checkin:has(.checkin-voice-active) .checkin-footer{display:none}
+.checkin-card:has(.checkin-voice-active)>.checkin-intro-group{display:block;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.checkin:not([data-step=face]) .checkin-card:has(.checkin-voice-active) .checkin-form,.checkin-card:has(.checkin-voice-active) .checkin-welcome-actions{display:none}
+.checkin[data-step=welcome] .checkin-card:has(.checkin-voice-active) .checkin-agent{grid-column:1/-1}
+.checkin-card:has(.checkin-voice-active) .checkin-welcome-actions{grid-column:1/-1;max-width:600px}
+.checkin-demo{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px;padding:20px;border:1px solid var(--c-border);border-radius:var(--r-kiosk);background:var(--c-surface)}
+.checkin-demo>svg{width:180px;height:auto}
+.checkin-demo label{font-size:1rem;min-width:0}
+.checkin-demo select{display:block;min-height:44px;margin-top:8px;padding:8px;border:1px solid var(--c-border);border-radius:var(--r-control);font:inherit;background:var(--c-surface);color:var(--c-text)}
+.checkin-demo input{padding:0;min-height:44px;width:160px;accent-color:var(--c-leaf)}
+@keyframes checkin-filled{0%,35%{box-shadow:inset 0 0 0 2px var(--c-leaf),0 0 0 5px var(--c-leaf-tint)}100%{box-shadow:inset 0 0 0 2px var(--c-leaf)}}
+@media(max-width:1280px){
+  .checkin:is([data-step=welcome],[data-step=done]) .checkin-card{gap:24px 40px;grid-template-columns:minmax(280px,440px) minmax(0,560px)}
+  .checkin[data-step=welcome] h1{font-size:3.625rem}
+  .checkin[data-step=done] .checkin-card{grid-template-columns:minmax(260px,400px) minmax(0,600px);gap:24px 40px}
+  .checkin[data-step=done] .checkin-done-content{gap:22px}
+  .checkin[data-step=done] .checkin-done-actions{gap:12px}
+  .checkin[data-step=done] .checkin-done-actions button{font-size:1.0625rem;padding-inline:20px}
+  .checkin[data-step=face] .checkin-card{grid-template-columns:minmax(0,3fr) minmax(280px,2fr)}
+  .checkin[data-step=face] .checkin-companion{flex-basis:130px}
+  .checkin[data-step=face] .checkin-companion svg{width:130px}
+  .checkin[data-step=face] .checkin-intro p{font-size:1.125rem}
+  .checkin-face-aside{gap:14px}
+  .checkin-voice-character>svg{width:260px}
+  .checkin-understood{padding:20px;gap:10px}
+  .checkin-understood-field{padding:10px 12px}
+  .checkin-understood-field>strong{font-size:1.1875rem}
+  .checkin-understood>p{font-size:0.9375rem}
+  .checkin-scan-actions{gap:10px}
+  .checkin .checkin-scan-actions button.checkin-primary{min-height:60px}
+  .checkin .checkin-scan-actions button.checkin-skip{min-height:56px}
+}
+@media(max-width:760px){
+  .checkin{min-height:calc(100svh - 77px)}
+  .checkin-top{padding:18px 20px;gap:12px;flex-wrap:wrap}
+  .checkin-brand{font-size:1.125rem;flex-basis:100%}
+  .checkin-navigation{order:2;flex:1 0 100%;justify-content:space-between}
+  .checkin .checkin-navigation button{white-space:nowrap;overflow-wrap:normal;padding:8px 10px;font-size:0.9375rem;min-width:60px}
+  .checkin-progress{order:3;flex:1 0 100%}
+  .checkin-progress{gap:4px}
+  .checkin-progress span{width:24px}
+  .checkin-card,.checkin:is([data-step=welcome],[data-step=done]) .checkin-card,.checkin[data-step=face] .checkin-card{display:flex;flex-direction:column;align-items:stretch;gap:20px;padding:12px 20px 24px}
+  .checkin:is([data-step=welcome],[data-step=done]) .checkin-companion{align-self:center;width:100%}
+  .checkin[data-step=welcome] .checkin-companion svg{width:280px}
+  .checkin[data-step=done] .checkin-companion svg{width:220px}
+  .checkin:is([data-step=welcome],[data-step=done]) .checkin-companion::before{width:260px}
+  .checkin[data-step=done] .checkin-companion::before{width:210px}
+  .checkin:is([data-step=welcome],[data-step=done]) .checkin-intro{align-self:stretch}
+  .checkin[data-step=welcome] h1{font-size:2.75rem;letter-spacing:-1px}
+  .checkin[data-step=welcome] .checkin-welcome-copy{font-size:1.5rem}
+  .checkin[data-step=welcome] .checkin-welcome-actions{align-self:stretch;gap:24px}
+  .checkin[data-step=welcome] .checkin-voice-launch .checkin-voice-start{min-height:72px;font-size:1.5rem}
+  .checkin[data-step=welcome] .checkin-voice-launch .checkin-voice-tap{min-height:64px;font-size:1.3125rem}
+  .checkin-footer{padding:16px 20px 24px;font-size:0.875rem}
+  .checkin-navigation{margin-top:0}
+  .checkin:not([data-step=welcome]):not([data-step=done]) .checkin-companion{justify-content:flex-start}
+  .checkin:not([data-step=welcome]):not([data-step=done]):not([data-step=face]) .checkin-companion svg{width:90px}
+  .checkin h1{font-size:2rem}
+  .checkin label,.checkin-question-title{font-size:1.375rem}
+  .checkin-question-panel,.checkin-name-panel,.checkin-followup-panel{padding:20px 18px}
+  .checkin-onsets,.checkin-trends{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .checkin-trends .checkin-choice:last-child{grid-column:1/-1}
+  .checkin button.checkin-choice{font-size:1rem;padding:10px 14px}
+  .checkin-form-submit{align-items:stretch;flex-direction:column;gap:16px}
+  .checkin-form-submit button.checkin-primary{width:100%}
+  .checkin[data-step=face] .checkin-intro-group{display:block}
+  .checkin[data-step=face] .checkin-companion{display:none}
+  .checkin[data-step=face] .checkin-form{display:flex}
+  .checkin-face-layout:not([hidden]){display:flex;flex-direction:column;gap:20px}
+  .checkin-preview{border-radius:var(--r-kiosk)}
+  .checkin-face-status{top:12px;left:12px;right:12px}
+  .checkin-status-chip{font-size:1rem;min-height:44px;padding:8px 12px}
+  .checkin-photo-note{bottom:12px;font-size:0.75rem;padding:6px 10px}
+  .checkin-replay{bottom:54px;font-size:0.6875rem;left:12px}
+  .checkin[data-step=done] h1{font-size:2.75rem}
+  .checkin[data-step=done] .checkin-done-greeting{font-size:1.375rem}
+  .checkin-ticket-row{align-items:flex-start;gap:18px}
+  .checkin-queue{flex-basis:136px;min-width:136px;height:136px;border-radius:36px;font-size:5.5rem}
+  .checkin-ticket-row p{font-size:1.25rem}
+  .checkin p.checkin-done-note{font-size:1.125rem;padding:16px}
+  .checkin-done-actions{align-items:stretch;flex-direction:column}
+  .checkin-countdown{text-align:center}
+  .checkin-voice-character>svg{width:200px}
+  .checkin-voice-active .checkin-voice-status{font-size:0.875rem;padding:8px 10px}
+  .checkin-understood{padding:20px 18px}
+  .checkin-speech{padding:1.25rem;border-radius:1.25rem}
+  .checkin-bottom-options{padding-inline:1rem}
+  .checkin-demo{padding:16px;gap:12px}
+  .checkin-demo>svg{width:140px}
+}
+@media(prefers-reduced-motion:reduce){.checkin *,.checkin *::before{animation:none!important;transition:none!important}}
+
+.checkin .understood-edit-trigger { display: block; width: 100%; min-height: 60px; padding: 0; border: 0; border-radius: var(--r-control); background: transparent; text-align: left; }
+.checkin .understood-edit-trigger > span { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px; color: var(--c-text-2); font-size: 0.875rem; font-weight: 500; }
+.checkin .understood-edit-trigger strong { font-size: 1.3125rem; line-height: 1.35; font-weight: 600; overflow-wrap: anywhere; }
+.checkin .understood-editor label { font-size: 0.9375rem; }
+.checkin .understood-editor :is(input,textarea) { margin-top: 8px; min-height: 48px; padding: 10px 12px; font-size: 1.1875rem; }
+.checkin .understood-edit-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.checkin .understood-edit-actions button, .checkin .understood-face-edit { min-height: 44px; padding: 8px 14px; border-radius: var(--r-control); font-size: 0.9375rem; }
+.checkin .understood-edit-actions button[type=submit] { background: var(--c-leaf); border-color: var(--c-leaf); color: var(--c-surface); }
+.checkin .understood-face-edit { display: flex; margin-top: 10px; }
+.checkin .checkin-understood-chips button { min-height: 44px; padding: 8px 14px; border-radius: var(--r-pill); font-size: 1rem; }
+.checkin .checkin-understood-chips button[aria-pressed=true] { background: var(--c-leaf); border-color: var(--c-leaf); color: var(--c-surface); }
+
+.checkin-details-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.checkin-name-panel .checkin-details-grid input,.checkin-name-panel>div>input{margin-top:10px}
+.checkin-optional{font-size:1rem;font-weight:400;color:var(--c-text-2)}
+.checkin-followup-context{display:flex;flex-direction:column;align-items:flex-start;gap:10px;overflow-wrap:anywhere}
+.checkin-followup-source{font-size:0.875rem;font-weight:600;padding:6px 12px;border:1px solid var(--c-border);border-radius:var(--r-pill);background:var(--c-canvas)}
+@media(max-width:760px){.checkin-details-grid{grid-template-columns:minmax(0,1fr)}}
+
+.checkin-progress { flex-wrap: wrap; }
+.checkin-progress small { flex-basis: 100%; color: var(--c-text-2); font-size: .8125rem; line-height: 1.4; }
+.checkin-manual-continue { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 12px 0; }
+.checkin-manual-continue p { font-size: 0.875rem; }
+
+.checkin { padding-bottom: 3.5rem; }
+.checkin-top { flex-wrap: wrap; }
+.checkin-progress { min-width: 0; flex-shrink: 1; }
+.checkin-intro p { max-width: 36em; }
+.checkin-question-panel textarea { height: auto; min-height: 5rem; }
+.checkin .checkin-navigation button { padding-inline: .75rem; }
+@media (max-width: 760px) {
+  .checkin-top { padding-block: 1rem .5rem; row-gap: .5rem; }
+  .checkin-progress { flex: 1 0 100%; }
+  .checkin-brand { min-width: 0; }
+  .checkin-navigation { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); }
+  .checkin .checkin-navigation button { white-space: normal; min-width: 0; width: 100%; padding: .5rem; }
+  .checkin-manual-continue { flex-direction: column; align-items: stretch; }
+}
+
+.checkin .checkin-navigation .checkin-help-button { min-height:60px; padding:.75rem 1.25rem; border:1px solid #bd6865; border-radius:var(--r-control); background:#f4b9b5; color:#72232a; font-size:1.125rem; font-weight:650; white-space:normal; }
+.checkin .checkin-navigation .checkin-help-button:hover:not(:disabled) { background:#eda39d; }
+.checkin-help-button svg { width:1.5rem; height:1.5rem; flex:none; }
+.checkin-help-button span { min-width:0; overflow-wrap:anywhere; }
+
+/* Every step shares one companion anchor; longer captions grow downward. */
+.checkin { --voice-character-size:160px; }
+.checkin[data-step] .checkin-card.checkin-stable-layout {
+  display:flex; flex-direction:column; align-items:stretch; justify-content:flex-start;
+  max-width:1064px; padding:8px 40px 24px; gap:24px;
+}
+.checkin-stable-layout > .checkin-agent,
+.checkin-stable-layout > .checkin-intro-group { width:100%; max-width:54rem; margin-inline:auto; }
+.checkin[data-step] .checkin-stable-layout .checkin-companion-scene {
+  display:grid; position:relative; width:100%; height:auto; overflow:visible; clip-path:none;
+  grid-template-columns:var(--voice-character-size) minmax(0,1fr);
+  align-items:start; gap:16px 24px; min-height:180px;
+}
+.checkin[data-step] .checkin-stable-layout .checkin-companion-scene :is(.checkin-companion,.checkin-voice-character) {
+  display:flex; grid-column:1; grid-row:1/4; align-self:start; justify-content:flex-start;
+  width:var(--voice-character-size); min-width:0; flex:none; margin:0;
+}
+.checkin[data-step] .checkin-stable-layout .checkin-companion-scene :is(.checkin-companion,.checkin-voice-character)>svg {
+  width:var(--voice-character-size); max-width:100%; height:auto;
+}
+.checkin-stable-layout .checkin-companion::before { display:none; }
+.checkin-stable-layout .crisp-arrive { animation:none; }
+.checkin[data-step] .checkin-stable-layout :is(.checkin-intro,.checkin-speech) {
+  grid-column:2; grid-row:1; align-self:start; position:relative; min-width:0;
+  padding:20px; margin:0; border-radius:24px; background:var(--c-surface);
+  box-shadow:none; text-align:left; overflow-wrap:anywhere;
+}
+.checkin-stable-layout .checkin-intro::after,
+.checkin-voice-scene .checkin-speech::after {
+  content:''; position:absolute; left:-20px; top:60px; width:20px; height:20px;
+  background:var(--c-surface); clip-path:polygon(100% 0,100% 100%,0 100%);
+}
+.checkin[data-step] .checkin-stable-layout .checkin-intro h1 {
+  position:static; width:auto; height:auto; overflow:visible; clip-path:none;
+  font-size:2rem; line-height:1.2; letter-spacing:-.5px; margin:0;
+}
+.checkin[data-step] .checkin-stable-layout .checkin-intro p { font-size:1.375rem; line-height:1.4; margin:12px 0 0; }
+.checkin[data-step] .checkin-stable-layout .checkin-intro .checkin-done-greeting { margin:0 0 8px; }
+.checkin-voice-scene .checkin-latest-reply { grid-column:2; grid-row:2; text-align:left; }
+.checkin-voice-character .checkin-voice-status { max-width:100%; flex-wrap:wrap; overflow-wrap:anywhere; }
+.checkin[data-step=face] .checkin-stable-layout .checkin-form { display:flex; }
+.checkin-stable-layout .checkin-face-layout:not([hidden]) { display:flex; flex-direction:column; gap:20px; }
+.checkin-stable-layout .checkin-preview { align-self:start; }
+.checkin[data-step] .checkin-stable-layout .checkin-manual-continue { order:1; }
+.checkin-stable-layout .checkin-done-content { width:100%; max-width:54rem; margin-inline:auto; }
+@media (max-width:760px) {
+  .checkin { --voice-character-size:88px; }
+  .checkin[data-step] .checkin-card.checkin-stable-layout { padding:8px 20px 24px; gap:20px; }
+  .checkin[data-step] .checkin-stable-layout .checkin-companion-scene { gap:12px 16px; min-height:100px; }
+  .checkin[data-step] .checkin-stable-layout :is(.checkin-intro,.checkin-speech) { padding:16px; border-radius:20px; }
+  .checkin[data-step] .checkin-stable-layout .checkin-intro h1 { font-size:1.375rem; }
+  .checkin[data-step] .checkin-stable-layout .checkin-intro p { font-size:1.125rem; }
+  .checkin-stable-layout .checkin-intro::after,.checkin-voice-scene .checkin-speech::after { top:32px; left:-16px; width:16px; height:16px; }
+}
+
+/* Big, friendly Crisp on the first and last screens; other steps keep the anchored size. */
+.checkin:is([data-step=welcome],[data-step=done]) .checkin-stable-layout { --voice-character-size: 320px; }
+.checkin[data-step=welcome] .checkin-stable-layout { --voice-character-size: 460px; }
+.checkin[data-step=welcome] .checkin-stable-layout > .checkin-intro-group { max-width: 72rem; }
+.checkin[data-step=welcome] .checkin-stable-layout .checkin-intro h1 { font-size: clamp(2.5rem, 5vw, 4rem); }
+.checkin[data-step=welcome] .checkin-stable-layout .checkin-intro p { font-size: 1.625rem; }
+.checkin:is([data-step=welcome],[data-step=done]) .checkin-stable-layout .checkin-companion-scene { align-items:center; }
+.checkin:is([data-step=welcome],[data-step=done]) .checkin-stable-layout .checkin-companion-scene .checkin-intro { align-self:center; }
+@media (max-width: 760px) { .checkin:is([data-step=welcome],[data-step=done]) .checkin-stable-layout { --voice-character-size: 150px; } }
